@@ -1,5 +1,5 @@
 <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
-	<div id="status-ws" class="mr-2 btn btn-raised btn-warning mb-0" onclick="javascript:debug_toggle()">Connecting</div>
+	<div id="status-ws" class="btn btn-warning" onclick="javascript:debug_toggle()">Connecting</div>
 
 	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
 		<span class="navbar-toggler-icon"></span>

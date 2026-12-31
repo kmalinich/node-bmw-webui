@@ -32,6 +32,25 @@ padding-bottom : 3px;
 }
  */
 
+.navbar-dark .navbar-toggler-icon {
+	background-image: var(--mdb-navbar-toggler-icon-bg);
+}
+
+@media (max-width: 575px) {
+	#status-ws {
+		margin-left: 10px;
+	}
+}
+
+@media (min-width: 576px) {
+	#status-ws {
+		position: absolute;
+		right: 10px;
+	}
+}
+
+
+
 .navbar-brand-img {
 	height: 32px;
 	width: 32px;

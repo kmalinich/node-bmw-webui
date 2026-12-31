@@ -12,46 +12,130 @@ const gaugeSizes = {
 };
 
 
-// const gauges = {};
+function createGauge(id, label = null, symbol = '%', max = 100, min = 0, ...rest) {
+	if (label === null) label = id;
+
+	let decimals = 0;
+	switch (symbol) {
+		case 'MPG' :
+		case 'MPH' :
+		case 'V'   : decimals = 1; break;
+
+		case 'λ' : decimals = 2; break;
+	}
+
+	const gaugeOptions = {
+		id,
+		min,
+		max,
+
+		title  : label,
+		label  : symbol,
+		// symbol : ` ${symbol}`,
+
+		decimals,
+
+		donut           : true,
+		donutStartAngle : 300,
+
+		valueMinFontSize : 10,
+		labelMinFontSize : 32,
+
+		gaugeColor : '#333',
+
+		titleFontFamily : '"Roboto", sans-serif',
+		labelFontFamily : '"Roboto", sans-serif',
+		valueFontFamily : '"Roboto", sans-serif',
+
+		titleFontWeight : 'thin',
+		labelFontWeight : 'normal',
+		valueFontWeight : 'thin',
+
+		valueFontColor : '#ffffff',
+
+		pointer        : true,
+		pointerOptions : {
+			color          : '#000',
+			stroke         : '#fff',
+			toplength      : 0,
+			bottomlength   : 5,
+			bottomwidth    : 4,
+			stroke_width   : 1,
+		},
+
+		levelColors : [
+			'#090',
+			'#e67e22',
+			'#ff0000',
+		],
+
+		customSectors : {
+			percents : true,
+			ranges   : [
+				{ lo: 0,  hi: 33,  color: '#090'    },
+				{ lo: 34, hi: 66,  color: '#e67e22' },
+				{ lo: 67, hi: 100, color: '#ff0000' },
+			],
+		},
+
+		showInnerShadow : true,
+
+		startAnimationTime   : 250,
+		refreshAnimationTime : 100,
+
+		counter        : true,
+
+		relativeGaugeSize : true,
+		// height : 250,
+	};
+
+	for (const restObj of rest) {
+		for (const restArg in restObj) {
+			gaugeOptions[restArg] = restObj[restArg];
+		}
+	}
+
+	gauges[id] = new JustGage(gaugeOptions);
+}
 
 
-gauges['engine-throttle-pedal'                 ] = new JustGage({ id : 'engine-throttle-pedal',                   label : 'Ped %', min : 0, max : 100 });
+createGauge('engine-throttle-pedal', 'Ped');
 
-gauges['engine-torque_value-after_interventions'] = new JustGage({ id : 'engine-torque_value-after_interventions', title : 'lb-ft', label : '', min : 0, max : 400 });
-gauges['engine-horsepower-after_interventions' ] = new JustGage({ id : 'engine-horsepower-after_interventions',    title : 'HP', label : '', min : 0, max : 400 });
-gauges['engine-lambda-lambda'                  ] = new JustGage({ id : 'engine-lambda-lambda',                     title : 'λ', label : '',  min : 0.75, max : 1.25 });
+createGauge('engine-torque_value-after_interventions', 'Output', 'lb-ft', 400);
+createGauge('engine-horsepower-after_interventions',   'Output', 'HP',    400);
+createGauge('engine-lambda-lambda',                    'Lambda', 'λ',    1.25, 0.75, { differential : true });
 
-gauges['vehicle-dsc-torque_intervention_asc'   ] = new JustGage({ id : 'vehicle-dsc-torque_intervention_asc',      title : '', label : '', min : 0, max : 100 });
-gauges['vehicle-dsc-torque_intervention_asc_lm'] = new JustGage({ id : 'vehicle-dsc-torque_intervention_asc_lm',   title : '', label : '', min : 0, max : 100 });
-gauges['vehicle-dsc-torque_intervention_msr'   ] = new JustGage({ id : 'vehicle-dsc-torque_intervention_msr',      title : '', label : '', min : 0, max : 100 });
+createGauge('vehicle-dsc-torque_intervention_asc',    'ASC');
+createGauge('vehicle-dsc-torque_intervention_asc_lm', 'ASC LM');
+createGauge('vehicle-dsc-torque_intervention_msr',    'MSR');
 
-gauges['engine-torque-output'                  ] = new JustGage({ id : 'engine-torque-output',                     title : '', label : '', min : 0, max : 100 });
-gauges['engine-torque-before_interventions'    ] = new JustGage({ id : 'engine-torque-before_interventions',       title : '', label : '', min : 0, max : 100 });
-gauges['engine-torque-after_interventions'     ] = new JustGage({ id : 'engine-torque-after_interventions',        title : '', label : '', min : 0, max : 100 });
+createGauge('engine-torque-output',               'Out');
+createGauge('engine-torque-before_interventions', 'Before');
+createGauge('engine-torque-after_interventions',  'After');
 
-gauges['temperature-coolant-c'                 ] = new JustGage({ id : 'temperature-coolant-c',                    title : '', label : '', min : 60, max : 100 });
-gauges['temperature-oil-c'                     ] = new JustGage({ id : 'temperature-oil-c',                        title : '', label : '', min : 60, max : 100 });
-gauges['temperature-intake-c'                  ] = new JustGage({ id : 'temperature-intake-c',                     title : '', label : '', min : 0, max : 40 });
-gauges['temperature-exhaust-c'                 ] = new JustGage({ id : 'temperature-exhaust-c',                    title : '', label : '', min : 300, max : 900 });
+createGauge('temperature-coolant-c', 'Coolant', '°C', 100, 60);
+createGauge('temperature-oil-c',     'Oil',     '°C', 100, 60);
+createGauge('temperature-intake-c',  'Intake',  '°C', 40);
+createGauge('temperature-exhaust-c', 'Exhaust', '°C', 900, 300);
 
-gauges['dme-voltage'                           ] = new JustGage({ id : 'dme-voltage',                              title : '', label : '', min : 12, max : 16 });
-gauges['lcm-voltage-terminal_30'               ] = new JustGage({ id : 'lcm-voltage-terminal_30',                  title : '', label : '', min : 12, max : 16 });
+createGauge('dme-voltage',             'DME', 'V', 16, 12);
+createGauge('lcm-voltage-terminal_30', 'LCM', 'V', 16, 12);
 
-gauges['engine-ac-request'                     ] = new JustGage({ id : 'engine-ac-request',                        title : '', label : '', min : 0, max : 100 });
-gauges['engine-ac-torque'                      ] = new JustGage({ id : 'engine-ac-torque',                         title : '', label : '', min : 0, max : 100 });
+createGauge('engine-ac-request', 'AC req');
+createGauge('engine-ac-torque',  'AC torque');
 
-/*
-gauges.obc. = new JustGage({ id : 'obc-average_speed-mph', title : '', label : '', min : 0, max : 100 });
-gauges.obc. = new JustGage({ id : 'obc-consumption-c1-mpg', title : '', label : '', min : 0, max : 100 });
-gauges.obc. = new JustGage({ id : 'obc-consumption-c2-mpg', title : '', label : '', min : 0, max : 100 });
-gauges.fuel. = new JustGage({ id : 'fuel-level', title : '', label : '', min : 0, max : 100 });
-gauges.fuel. = new JustGage({ id : 'fuel-pump-percent', title : '', label : '', min : 0, max : 100 });
-gauges.obc. = new JustGage({ id : 'obc-range-mi', title : '', label : '', min : 0, max : 100 });
+createGauge('obc-average_speed-mph', 'Avg', 'MPH', 85);
 
-gauges.vehicle. = new JustGage({ id : 'vehicle-wheel_speed-front-left', title : '', label : '', min : 0, max : 100 });
-gauges.vehicle. = new JustGage({ id : 'vehicle-wheel_speed-front-right', title : '', label : '', min : 0, max : 100 });
-gauges.vehicle. = new JustGage({ id : 'vehicle-wheel_speed-rear-left', title : '', label : '', min : 0, max : 100 });
-gauges.vehicle. = new JustGage({ id : 'vehicle-wheel_speed-rear-right', title : '', label : '', min : 0, max : 100 });
+createGauge('obc-consumption-c1-mpg', 'Avg1', 'MPG', 35);
+createGauge('obc-consumption-c2-mpg', 'Avg2', 'MPG', 35);
 
-gauges.vehicle. = new JustGage({ id : 'vehicle-steering-angle', title : '', label : '', min : 0, max : 100 });
-*/
+createGauge('fuel-level', 'Fuel');
+createGauge('fuel-pump-percent', 'EKP');
+createGauge('obc-range-mi', 'Range', 'mi', 500);
+
+createGauge('vehicle-wheel_speed-front-left',  'FL', 'kph', 240);
+createGauge('vehicle-wheel_speed-front-right', 'FR', 'kph', 240);
+createGauge('vehicle-wheel_speed-rear-left',   'RL', 'kph', 240);
+createGauge('vehicle-wheel_speed-rear-right',  'RR', 'kph', 240);
+
+createGauge('vehicle-steering-angle', 'Steering', '°', 675, -675, { differential : true });
